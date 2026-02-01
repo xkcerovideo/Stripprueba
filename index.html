@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Aqui</title>
+    
+    <style>
+        body {
+            background-color: #121212;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .ads-top {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .ads-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .video-container {
+            width: 90%;
+            max-width: 900px;
+            aspect-ratio: 16/9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+        
+        .video-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+        
+        #ad-container {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            background: #000;
+        }
+        
+        #ad-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        #ad-skip {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 25;
+        }
+        
+        #ad-skip:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        
+        #countdown {
+            position: absolute;
+            bottom: 20px;
+            right: 120px;
+            color: white;
+            font-size: 14px;
+            background: rgba(0,0,0,0.7);
+            padding: 5px 10px;
+            border-radius: 4px;
+            z-index: 25;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .ad-frame {
+            border: none;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .horizontal-ad {
+            width: 300px;
+            height: 100px;
+        }
+        
+        .square-ad {
+            width: 200px;
+            height: 200px;
+        }
+        
+        @media (max-width: 768px) {
+            .video-container {
+                width: 95%;
+            }
+            
+            .ads-top, .ads-bottom {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Anuncios arriba del video (2 horizontales) -->
+        <div class="ads-top">
+            <iframe 
+                src="https://creative.mavrtracktor.com/widgets/wrapper?userId=35478d71eb4e7c78036563827cac5bc4c6ebaeca5e51aeabddab55973162f45c&bb=9185546f.gif" 
+                width="300" 
+                height="100" 
+                marginwidth="0" 
+                marginheight="0" 
+                frameborder="0" 
+                scrolling="no"
+                class="ad-frame horizontal-ad">
+            </iframe>
+            
+            <iframe 
+                src="https://creative.mavrtracktor.com/widgets/wrapper?userId=35478d71eb4e7c78036563827cac5bc4c6ebaeca5e51aeabddab55973162f45c&bb=7dc551f4.gif" 
+                width="300" 
+                height="100" 
+                marginwidth="0" 
+                marginheight="0" 
+                frameborder="0" 
+                scrolling="no"
+                class="ad-frame horizontal-ad">
+            </iframe>
+        </div>
+
+        <!-- Contenedor del video -->
+        <div class="video-container">
+            <!-- Contenedor del anuncio pre-roll -->
+            <div id="ad-container">
+                <video id="ad-video" playsinline>
+                    <source src="https://video.mavrtracktor.com/production/prerolls/005_v2.mp4" type="video/mp4">
+                </video>
+                <div id="countdown">Anuncio termina en: <span id="timer">5</span>s</div>
+                <button id="ad-skip">Saltar anuncio</button>
+            </div>
+            
+            <!-- Video principal -->
+            <div class="video-wrapper">
+                <video id="main-video" controls poster="https://via.placeholder.com/800x450?text=Cargando+Video..." class="hidden">
+                    <source src="https://qu.ax/i28wD.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de videos en HTML5.
+                </video>
+            </div>
+        </div>
+
+        <!-- Anuncios abajo del video (2 cuadrados) -->
+        <div class="ads-bottom">
+            <iframe 
+                src="https://creative.mavrtracktor.com/widgets/wrapper?userId=35478d71eb4e7c78036563827cac5bc4c6ebaeca5e51aeabddab55973162f45c&bb=2835b80e.gif" 
+                width="200" 
+                height="200" 
+                marginwidth="0" 
+                marginheight="0" 
+                frameborder="0" 
+                scrolling="no"
+                class="ad-frame square-ad">
+            </iframe>
+            
+            <iframe 
+                src="https://creative.mavrtracktor.com/widgets/wrapper?userId=35478d71eb4e7c78036563827cac5bc4c6ebaeca5e51aeabddab55973162f45c&bb=a2f011a2.gif" 
+                width="200" 
+                height="200" 
+                marginwidth="0" 
+                marginheight="0" 
+                frameborder="0" 
+                scrolling="no"
+                class="ad-frame square-ad">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const adContainer = document.getElementById('ad-container');
+            const adVideo = document.getElementById('ad-video');
+            const mainVideo = document.getElementById('main-video');
+            const skipButton = document.getElementById('ad-skip');
+            const timerElement = document.getElementById('timer');
+            
+            let countdown = 5;
+            let countdownInterval;
+            
+            // Mostrar el anuncio primero
+            adContainer.style.display = 'block';
+            
+            // Configurar el tamaño del video principal para mantener relación 16:9
+            function setupVideoDisplay() {
+                // Asegurar que el video principal use todo el espacio del contenedor
+                mainVideo.style.width = '100%';
+                mainVideo.style.height = '100%';
+                mainVideo.style.objectFit = 'contain';
+                mainVideo.style.backgroundColor = '#000';
+            }
+            
+            // Iniciar el anuncio
+            adVideo.play().catch(e => {
+                console.log('Autoplay bloqueado');
+                // Si el autoplay está bloqueado, esperar interacción
+                document.addEventListener('click', function initAd() {
+                    adVideo.play();
+                    document.removeEventListener('click', initAd);
+                }, { once: true });
+            });
+            
+            // Configurar el contador regresivo
+            function updateCountdown() {
+                countdown--;
+                timerElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    skipAd();
+                }
+            }
+            
+            countdownInterval = setInterval(updateCountdown, 1000);
+            
+            // Función para saltar el anuncio
+            function skipAd() {
+                clearInterval(countdownInterval);
+                adVideo.pause();
+                adVideo.currentTime = 0;
+                adContainer.classList.add('hidden');
+                mainVideo.classList.remove('hidden');
+                
+                // Configurar visualización del video principal
+                setupVideoDisplay();
+                
+                // Reproducir video principal
+                mainVideo.play().catch(e => {
+                    console.log('Autoplay del video principal bloqueado');
+                });
+            }
+            
+            // Evento cuando termina el anuncio
+            adVideo.addEventListener('ended', skipAd);
+            
+            // Evento para el botón de saltar
+            skipButton.addEventListener('click', skipAd);
+            
+            // Permitir saltar después de 5 segundos
+            setTimeout(() => {
+                skipButton.textContent = 'Saltar anuncio ✓';
+                skipButton.style.background = 'rgba(40, 167, 69, 0.8)';
+            }, 5000);
+            
+            // Configurar relación de aspecto del anuncio
+            adVideo.style.objectFit = 'contain';
+            adVideo.style.backgroundColor = '#000';
+            
+            // Configurar el video principal cuando se cargue
+            mainVideo.addEventListener('loadedmetadata', setupVideoDisplay);
+            
+            // Configurar cuando cambia el tamaño de la ventana
+            window.addEventListener('resize', setupVideoDisplay);
+            
+            // Configuración inicial
+            setupVideoDisplay();
+        });
+    </script>
+
+</body>
+</html>
